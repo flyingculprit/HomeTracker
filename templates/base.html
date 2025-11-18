@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Home Organizer" }}</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="logo">
+        <i class="fa-solid fa-house-circle-check"></i>
+        <span class="logo-text">Home Organizer</span>
+    </div>
+
+    <a href="/dashboard" class="menu">
+        <i class="fa-solid fa-chart-line"></i>
+        <span class="text">Dashboard</span>
+    </a>
+    <a href="/grocery" class="menu">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="text">Grocery</span>
+    </a>
+    <a href="/medicine" class="menu">
+        <i class="fa-solid fa-capsules"></i>
+        <span class="text">Medicine</span>
+    </a>
+    <a href="/appliance" class="menu">
+        <i class="fa-solid fa-tv"></i>
+        <span class="text">Appliances</span>
+    </a>
+    <a href="/ration" class="menu">
+        <i class="fa-solid fa-sack-xmark"></i>
+        <span class="text">Ration</span>
+    </a>
+    <a href="/reports" class="menu">
+        <i class="fa-solid fa-file-lines"></i>
+        <span class="text">Reports</span>
+    </a>
+    <a href="/settings" class="menu">
+        <i class="fa-solid fa-gear"></i>
+        <span class="text">Settings</span>
+    </a>
+    <a href="/logout" class="menu logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span class="text">Logout</span>
+    </a>
+</div>
+
+<div class="main" id="main">
+    <div class="topbar">
+        <div class="menu-icon" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <h1>{{ title }}</h1>
+        <span class="user">{{ session['user'] }}</span>
+    </div>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

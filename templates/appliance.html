@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/appliance.css">
+
+<div class="page-header">
+    <div>
+        <h2>Appliance & Warranty</h2>
+        <p class="muted">Track appliances, purchase dates, and warranty expiry.</p>
+    </div>
+
+    <div class="page-actions">
+        <input id="searchBox" type="search" placeholder="Search appliance..." />
+        <button id="openAdd" class="btn primary">+ Add Appliance</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="items-table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Appliance</th>
+                <th>Purchase Date</th>
+                <th>Warranty Expiry</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in items %}
+            <tr data-id="{{ a._id }}">
+                <td class="name">{{ a.name }}</td>
+                <td class="purchase">{{ a.purchase if a.purchase else "-" }}</td>
+                <td class="warranty">{{ a.warranty if a.warranty else "-" }}</td>
+                <td class="actions">
+                    <button class="btn small edit-btn">Edit</button>
+                    <a href="/delete-appliance/{{ a._id }}" class="btn small danger delete-link">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Modal -->
+<div class="modal" id="addModal" aria-hidden="true">
+    <div class="modal-panel">
+        <h3>Add Appliance</h3>
+        <form id="addForm" method="POST" action="/add-appliance">
+            <label>Appliance Name</label>
+            <input name="name" required placeholder="Washing Machine">
+
+            <label>Purchase Date</label>
+            <input type="date" name="purchase">
+
+            <label>Warranty Expiry</label>
+            <input type="date" name="warranty">
+
+            <div class="modal-actions">
+                <button type="button" class="btn" id="closeAdd">Cancel</button>
+                <button class="btn primary">Add</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal" aria-hidden="true">
+    <div class="modal-panel">
+        <h3>Edit Appliance</h3>
+        <form id="editForm">
+            <input type="hidden" id="editId">
+
+            <label>Appliance Name</label>
+            <input id="editName" required>
+
+            <label>Purchase Date</label>
+            <input type="date" id="editPurchase">
+
+            <label>Warranty</label>
+            <input type="date" id="editWarranty">
+
+            <div class="modal-actions">
+                <button type="button" class="btn" id="closeEdit">Cancel</button>
+                <button class="btn primary" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/appliance.js" defer></script>
+{% endblock %}

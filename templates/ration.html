@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/ration.css">
+
+<div class="page-header">
+    <div>
+        <h2>Ration Management</h2>
+        <p class="muted">Track ration shop items like rice, sugar, oil with quantity.</p>
+    </div>
+
+    <div class="page-actions">
+        <input id="searchBox" type="search" placeholder="Search ration item..." />
+        <button id="openAdd" class="btn primary">+ Add Item</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="items-table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Added</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in items %}
+            <tr data-id="{{ r._id }}">
+                <td class="name">{{ r.item }}</td>
+                <td class="qty">{{ r.qty }}</td>
+                <td class="created">{{ r._id.generation_time.strftime("%Y-%m-%d") }}</td>
+                <td class="actions">
+                    <button class="btn small edit-btn">Edit</button>
+                    <a href="/delete-ration/{{ r._id }}" class="btn small danger delete-link">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ----------- ADD MODAL ----------- -->
+<div class="modal" id="addModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Add Ration Item</h3>
+    <form method="POST" action="/add-ration">
+
+      <label>Item Name</label>
+      <input name="item" required placeholder="Rice 1kg">
+
+      <label>Quantity</label>
+      <input name="qty" required placeholder="1kg / 2L">
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeAdd">Cancel</button>
+        <button class="btn primary" type="submit">Add</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- ----------- EDIT MODAL (AJAX) ----------- -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Edit Ration Item</h3>
+    <form id="editForm">
+
+      <input type="hidden" id="editId">
+
+      <label>Item Name</label>
+      <input id="editName" required>
+
+      <label>Quantity</label>
+      <input id="editQty" required>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeEdit">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script src="/static/ration.js" defer></script>
+
+{% endblock %}

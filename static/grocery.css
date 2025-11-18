@@ -1,0 +1,106 @@
+/* Grocery page styles */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.page-header h2 {
+  margin: 0;
+  color: #e6e6e6;
+}
+
+.muted { color: #9aa0a6; margin: 4px 0 0; font-size: 13px; }
+
+.page-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.page-actions input[type="search"]{
+  width: 220px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #222;
+  background: #0f0f0f;
+  color: #ddd;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #262626;
+  color: #ddd;
+}
+.btn.primary { background: linear-gradient(90deg,#8f77ff,#6bb7ff); color: white; }
+.btn.small { padding: 6px 8px; font-size: 13px; }
+.btn.danger { background: #3b1f1f; color: #ffdede; }
+
+/* Table */
+.table-wrap {
+  background: transparent;
+  border-radius: 10px;
+  overflow: auto;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.items-table thead th {
+  text-align: left;
+  font-size: 13px;
+  padding: 12px 16px;
+  color: #cfcfe0;
+  border-bottom: 1px solid #222;
+}
+
+.items-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #151515;
+  color: #dcdcdc;
+}
+
+.actions-col { width: 160px; text-align: center; }
+
+/* Modal (simple) */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: rgba(4,4,4,0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.modal[aria-hidden="false"] { display: flex; }
+
+.modal-panel {
+  width: 420px;
+  background: #0f0f10;
+  border: 1px solid #222;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.modal-panel h3 { margin: 0 0 12px; color: #fff; }
+.modal-panel label { display:block; margin-top:10px; color:#bfbfbf; font-size:13px; }
+.modal-panel input { width:100%; padding:10px; border-radius:8px; border:1px solid #222; background:#0b0b0b; color:#eee; margin-top:6px; }
+
+/* modal footer */
+.modal-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:14px;
+}

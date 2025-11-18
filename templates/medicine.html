@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/medicine.css">
+
+<div class="page-header">
+    <div>
+        <h2>Medicine Management</h2>
+        <p class="muted">Add medicines with expiry dates & track what is safe to use.</p>
+    </div>
+
+    <div class="page-actions">
+        <input id="searchBox" type="search" placeholder="Search medicine..." />
+        <button id="openAdd" class="btn primary">+ Add Medicine</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="items-table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Stock</th>
+                <th>Expiry</th>
+                <th>Added</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in medicines %}
+            <tr data-id="{{ m._id }}">
+                <td class="name">{{ m.name }}</td>
+                <td class="qty">{{ m.stock }}</td>
+                <td class="expiry">{{ m.expiry if m.expiry else "-" }}</td>
+                <td class="created">{{ m._id.generation_time.strftime("%Y-%m-%d") }}</td>
+                <td class="actions">
+                    <button class="btn small edit-btn">Edit</button>
+                    <a href="/delete-medicine/{{ m._id }}" class="btn small danger delete-link">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<!-- ----------- ADD MODAL ----------- -->
+<div class="modal" id="addModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Add Medicine</h3>
+    <form id="addForm" method="POST" action="/add-medicine">
+
+      <label>Medicine Name</label>
+      <input name="name" required placeholder="Paracetamol">
+
+      <label>Stock</label>
+      <input name="stock" placeholder="10 tablets">
+
+      <label>Expiry Date</label>
+      <input type="date" name="expiry">
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeAdd">Cancel</button>
+        <button class="btn primary" type="submit">Add</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
+
+<!-- ----------- EDIT MODAL ----------- -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Edit Medicine</h3>
+    <form id="editForm">
+
+      <input type="hidden" id="editId">
+
+      <label>Medicine Name</label>
+      <input id="editName" required>
+
+      <label>Stock</label>
+      <input id="editStock">
+
+      <label>Expiry Date</label>
+      <input type="date" id="editExpiry">
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeEdit">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script src="/static/medicine.js" defer></script>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="/static/grocery.css">
+
+<div class="page-header">
+    <div>
+        <h2>Grocery</h2>
+        <p class="muted">Add and manage household groceries (quantity & expiry)</p>
+    </div>
+
+    <div class="page-actions">
+        <input id="searchBox" type="search" placeholder="Search item..." />
+        <button id="openAdd" class="btn primary">+ Add Item</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="items-table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Expiry</th>
+                <th>Added</th>
+                <th class="actions-col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for it in items %}
+            <tr data-id="{{ it._id }}">
+                <td class="name">{{ it.item }}</td>
+                <td class="qty">{{ it.quantity }}</td>
+                <td class="expiry">{{ it.expiry if it.expiry else '-' }}</td>
+                <td class="created">{{ it._id.generation_time.strftime("%Y-%m-%d") if it._id else '' }}</td>
+                <td class="actions">
+                    <button class="btn small edit-btn">Edit</button>
+                    <a href="/delete-grocery/{{ it._id }}" class="btn small danger delete-link">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Modal -->
+<div class="modal" id="addModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Add Grocery Item</h3>
+    <form id="addForm" method="POST" action="/add-grocery">
+      <label>Item name</label>
+      <input name="item" required placeholder="e.g. Rice" />
+      <label>Quantity</label>
+      <input name="quantity" placeholder="e.g. 2 kg / 1 pack" />
+      <label>Expiry (optional)</label>
+      <input type="date" name="expiry" />
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeAdd">Cancel</button>
+        <button class="btn primary" type="submit">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal (AJAX) -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal-panel">
+    <h3>Edit Grocery Item</h3>
+    <form id="editForm">
+      <input type="hidden" name="id" id="editId" />
+      <label>Item name</label>
+      <input id="editItem" name="item" required />
+      <label>Quantity</label>
+      <input id="editQty" name="quantity" />
+      <label>Expiry (optional)</label>
+      <input id="editExpiry" type="date" name="expiry" />
+      <div class="modal-actions">
+        <button type="button" class="btn" id="closeEdit">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/grocery.js" defer></script>
+
+{% endblock %}

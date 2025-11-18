@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <link rel="stylesheet" href="/static/otp.css">
+</head>
+
+<body>
+
+<!-- Toast Popup -->
+<div class="toast" id="toast"></div>
+
+<div class="container">
+    <h2>OTP Verification</h2>
+    <p>Enter the 6-digit OTP sent to your email</p>
+
+    <form method="POST" onsubmit="combineOTP()">
+        <div class="otp-box">
+            <input type="text" maxlength="1" class="otp-input" required>
+            <input type="text" maxlength="1" class="otp-input" required>
+            <input type="text" maxlength="1" class="otp-input" required>
+            <input type="text" maxlength="1" class="otp-input" required>
+            <input type="text" maxlength="1" class="otp-input" required>
+            <input type="text" maxlength="1" class="otp-input" required>
+        </div>
+
+        <!-- Flask will receive full OTP -->
+        <input type="hidden" name="otp" id="otp">
+
+        <button type="submit">Verify OTP</button>
+    </form>
+</div>
+
+<script src="/static/otp.js"></script>
+
+<!-- Toast Script -->
+<script>
+    const msg = "{{ message if message else '' }}";
+
+    if (msg) {
+        const toast = document.getElementById("toast");
+        toast.innerText = msg;
+        toast.style.display = "block";
+
+        setTimeout(() => {
+            toast.style.animation = "popupHide 0.5s forwards";
+            setTimeout(() => toast.style.display = "none", 500);
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>

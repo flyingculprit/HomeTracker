@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="/static/report.css">
+
+<div class="page-header">
+    <div>
+        <h2>My Home Report</h2>
+        <p class="muted">All your groceries, medicines, appliances, and ration items in one place.</p>
+    </div>
+<div class="page-actions">
+    <a href="/report/export" class="btn primary">Export CSV</a>
+    <a href="/report/export/pdf" class="btn secondary">Export PDF</a>
+</div>
+
+</div>
+
+<div class="report-section">
+    <h3>Groceries</h3>
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Expiry</th>
+                <th>Days to Expire</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in groceries %}
+            <tr>
+                <td>{{ g.item }}</td>
+                <td>{{ g.quantity }}</td>
+                <td>{{ g.expiry if g.expiry else "-" }}</td>
+                <td>{{ g.days_left }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="report-section">
+    <h3>Medicines</h3>
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Stock</th>
+                <th>Expiry</th>
+                <th>Days to Expire</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in medicines %}
+            <tr>
+                <td>{{ m.name }}</td>
+                <td>{{ m.stock }}</td>
+                <td>{{ m.expiry if m.expiry else "-" }}</td>
+                <td>{{ m.days_left }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="report-section">
+    <h3>Appliances</h3>
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Purchase Date</th>
+                <th>Warranty Expiry</th>
+                <th>Days to Expire</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in appliances %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.purchase if a.purchase else "-" }}</td>
+                <td>{{ a.warranty if a.warranty else "-" }}</td>
+                <td>{{ a.days_left }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+<div class="report-section">
+    <h3>Ration Items</h3>
+    <table class="report-table">
+        <thead>
+            <tr><th>Item</th><th>Quantity</th></tr>
+        </thead>
+        <tbody>
+            {% for r in rations %}
+            <tr>
+                <td>{{ r.item }}</td>
+                <td>{{ r.qty }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

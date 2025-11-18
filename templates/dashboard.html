@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome back, {{ session['user'].split('@')[0]|capitalize }}!</h2>
+
+<div class="cards">
+    <div class="card" style="border-top: 4px solid #9b6bff;">
+        <h3>Grocery Items</h3>
+        <p>{{ grocery_count|default(0) }} items</p>
+        <small>{{ exp_groceries|default(0) }} expiring tomorrow</small>
+    </div>
+    <div class="card" style="border-top: 4px solid #63bfff;">
+        <h3>Medicines</h3>
+        <p>{{ medicine_count|default(0) }} items</p>
+        <small>{{ exp_medicines|default(0) }} expiring tomorrow</small>
+    </div>
+    <div class="card" style="border-top: 4px solid #ff6384;">
+        <h3>Appliances</h3>
+        <p>{{ appliance_count|default(0) }} items</p>
+        <small>{{ exp_appliances|default(0) }} warranty ending soon</small>
+    </div>
+    <div class="card" style="border-top: 4px solid #ffe066;">
+        <h3>Ration</h3>
+        <p>{{ ration_count|default(0) }} items</p>
+        <small>No expiry tracked</small>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h3>Quick Actions</h3>
+    <div class="actions">
+        <a href="/grocery" class="action-btn">Manage Groceries</a>
+        <a href="/medicine" class="action-btn">Manage Medicines</a>
+        <a href="/appliance" class="action-btn">Manage Appliances</a>
+        <a href="/ration" class="action-btn">Manage Ration</a>
+        <a href="/reports" class="action-btn">View Reports</a>
+    </div>
+</div>
+
+<div class="recent-items">
+    <h3>Recently Added Items</h3>
+    <div class="recent-grid">
+        {% for item in recent_groceries %}
+        <div class="recent-card">
+            <strong>{{ item.item }}</strong><br>
+            <small>Grocery - Expires: {{ item.expiry or 'N/A' }}</small>
+        </div>
+        {% endfor %}
+        {% for item in recent_medicines %}
+        <div class="recent-card">
+            <strong>{{ item.name }}</strong><br>
+            <small>Medicine - Expires: {{ item.expiry or 'N/A' }}</small>
+        </div>
+        {% endfor %}
+        {% for item in recent_appliances %}
+        <div class="recent-card">
+            <strong>{{ item.name }}</strong><br>
+            <small>Appliance - Warranty: {{ item.warranty or 'N/A' }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

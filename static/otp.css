@@ -1,0 +1,117 @@
+/* OTP PAGE BACKGROUND */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(to bottom right, #1b1b1b, #2d2d2d);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass container */
+.container {
+    width: 380px;
+    padding: 40px;
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 25px;
+    font-size: 15px;
+    color: #dedede;
+}
+
+/* OTP input wrapper */
+.otp-box {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.otp-input {
+    width: 50px;
+    height: 55px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+
+    font-size: 22px;
+    color: white;
+    text-align: center;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: rgba(255,255,255,0.25);
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+input[type="hidden"] {
+    display: none;
+}
+
+/* --------- TOAST POPUP --------- */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-30px);
+    background: #ff3b3b;
+    padding: 12px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    opacity: 0;
+    animation: popupShow 0.5s forwards;
+    display: none;
+}
+
+@keyframes popupShow {
+    0% { transform: translateX(-50%) translateY(-30px); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+@keyframes popupHide {
+    0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(-30px); opacity: 0; }
+}
